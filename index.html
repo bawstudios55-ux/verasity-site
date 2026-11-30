@@ -36,6 +36,7 @@ html,body{margin:0;background:#0f0f0f}
 .stage video{position:absolute;left:0;top:0;width:100%;height:auto;display:block;will-change:transform,opacity;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
 </style></head><body>
 <div id="wrap">
+<div id="preCover" style="position:absolute;left:0;width:100%;top:calc(1150*min(100vw,2560px)/1920);height:calc(3443*min(100vw,2560px)/1920);background:#0f0f0f;z-index:20;transition:opacity .4s ease"></div>
 <div class="stage" id="stage"><div class="stage-in"><video id="storyVid" src="story.mp4" muted playsinline preload="auto"></video><video id="podiumVid" src="podium.mp4" muted loop autoplay playsinline preload="auto"></video><div id="lshade" style="position:absolute;left:0;top:0;bottom:0;width:0;opacity:0;background:linear-gradient(90deg,#0f0f0f 0,#0f0f0f 62%,rgba(15,15,15,0) 100%)"></div></div></div>
 <svg id="page" preserveAspectRatio="xMidYMin meet" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="11358" viewBox="0 0 1920 11358" fill="none">
 <g id="Homepage" clip-path="url(#clip0_2_167)">
@@ -4247,7 +4248,10 @@ html,body{margin:0;background:#0f0f0f}
         var bg=document.createElementNS(NS,'circle');bg.setAttribute('cx',x+21);bg.setAttribute('cy',y+21);bg.setAttribute('r',21);bg.setAttribute('fill','#050505');bg.setAttribute('fill-opacity','.7');r.parentNode.insertBefore(bg,r);
         var rim=document.createElementNS(NS,'circle');rim.setAttribute('cx',x+21);rim.setAttribute('cy',y+21);rim.setAttribute('r',20.5);rim.setAttribute('fill','none');rim.setAttribute('stroke','url(#'+id+')');rim.setAttribute('stroke-width',1);r.parentNode.insertBefore(rim,r.nextSibling)});
     })();
-    var laidOut=false;function doLayout(){if(laidOut)return;laidOut=true;layout();if(window.__alignTags)window.__alignTags();buildHtmlTags()}
+    var laidOut=false;function doLayout(){if(laidOut)return;laidOut=true;layout();if(window.__alignTags)window.__alignTags();buildHtmlTags();
+      // until everything is set up, a plain dark cover hides the raw design of the Shift area (stops the boxes flashing while the page loads)
+      requestAnimationFrame(function(){requestAnimationFrame(function(){var c=document.getElementById('preCover');if(c){c.style.opacity=0;setTimeout(function(){c.remove()},450)}})})}
+    setTimeout(doLayout,2500);
     window.__tagsLaidOut=function(){return laidOut};
     var spineX=document.getElementById('Line 315_3'); if(spineX)spineX.style.display='none';
     if(document.fonts&&document.fonts.load)document.fonts.load('15px Nohemi').then(function(){setTimeout(doLayout,50)});else setTimeout(doLayout,300);
