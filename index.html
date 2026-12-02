@@ -4224,7 +4224,7 @@ html,body{margin:0;background:#0f0f0f}
         // the 7 boxes must end above the podium (about 60% down the window), so they shrink a little on short/wide windows
         var top=lr?(lr.top-sr.top):0, u=Math.max(sc*0.55,Math.min(sc,(window.innerHeight*0.5-top)/520));
         stack.style.setProperty('--u',u+'px');
-        stack.style.left=(pr.left-sr.left+1435*sc)+'px'; stack.style.top=top+'px';
+        stack.style.left=(pr.left-sr.left+1250*sc)+'px'; stack.style.top=top+'px'; window.__spineX=pr.left-sr.left+1250*sc+5.42*u;
         requestAnimationFrame(place)})();
     }
     // Platform section: match the PDF
@@ -4332,7 +4332,18 @@ html,body{margin:0;background:#0f0f0f}
     var heroFades=['Rectangle 513'].map(function(id){return document.getElementById(id)}).filter(Boolean);
     // scroll stops (design units, centre of each block) and the video moment shown there
     var HERO_TOP=215;
-    var STOPS=[[0,0],[2006,3.0],[3083,7.2],[4050,10.75]];   // [block centre, seconds]
+    var STOPS=[[0,0],[2006,3.0],[3083,7.0],[4050,12.1]];   // [block centre, seconds]
+    // where the podium's light line / beam sits in the video (share of the video width), every 0.1 s
+    var BEAM=[0.490,0.490,0.490,0.490,0.490,0.490,0.490,0.491,0.492,0.494,0.498,0.503,0.511,0.521,0.533,0.547,0.562,0.577,0.592,0.607,0.622,0.637,0.652,0.667,0.682,0.697,0.711,0.726,0.741,0.756,0.771,0.786,0.801,0.816,0.831,0.846,0.861,0.876,0.891,0.906,0.920,0.931,0.935,0.932,0.921,0.905,0.886,0.868,0.852,0.837,0.823,0.809,0.795,0.782,0.769,0.757,0.745,0.734,0.724,0.715,0.706,0.698,0.689,0.680,0.671,0.662,0.654,0.645,0.638,0.631,0.624,0.618,0.612,0.606,0.602,0.598,0.595,0.592,0.591,0.590,0.590,0.590,0.591,0.593,0.595,0.598,0.603,0.607,0.613,0.618,0.623,0.629,0.634,0.640,0.646,0.652,0.658,0.664,0.669,0.674,0.679,0.684,0.688,0.693,0.697,0.702,0.706,0.710,0.713,0.716,0.718,0.721,0.723,0.725,0.727,0.729,0.730,0.731,0.731,0.731,0.731,0.731,0.731];
+    function beamAt(t){var i=Math.max(0,Math.min(BEAM.length-1.001,t*10)),k=Math.floor(i),f=i-k;return BEAM[k]*(1-f)+BEAM[Math.min(BEAM.length-1,k+1)]*f}
+    var stageIn0=document.querySelector('.stage-in');
+    // one thin grey line that stays put: the tag squares sit on it and the video's beam is kept on it
+    var bLine=document.createElement('div');bLine.id='beamLine';
+    bLine.setAttribute('style','position:absolute;top:0;height:100%;width:1px;left:0;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(255,255,255,.22) 0,rgba(255,255,255,.22) 62%,rgba(255,255,255,0) 88%)');
+    stageIn0.insertBefore(bLine,document.getElementById('lshade').nextSibling);
+    story.style.transformOrigin='0 0';
+    story.style.webkitMaskImage=story.style.maskImage='linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)';
+    story.style.webkitMaskComposite='source-in';story.style.maskComposite='intersect';
     var shownT=0, HAND=420, ySm=0;   // design units of scroll over which the rotating loop hands over to the story
     function sc(){return svg.getBoundingClientRect().width/1920}
     function frame(){
@@ -4347,7 +4358,13 @@ html,body{margin:0;background:#0f0f0f}
       // picture sits like the design's hero picture at the top, centred in the window from the first Shift block on
       var t=Math.min(1,y/Math.max(1,pts[1][0])), topU=HERO_TOP*(1-t)+(vhU/2-540)*t;
       var tr='translate3d(0,'+(topU*s).toFixed(1)+'px,0)';
-      story.style.transform=tr; loopV.style.transform=tr;
+      loopV.style.transform=tr;
+      // from the Shift section on, the story video is zoomed a little and slid sideways so its beam always lands on the fixed line
+      var cw=stageIn0.clientWidth, al=Math.max(0,Math.min(1,(shownT-0.5)/1.3)); al=al*al*(3-2*al);
+      var S=1+0.1*al, W=cw*S, lineX=(window.__spineX!=null?window.__spineX:cw*0.75);
+      var dx=al*(lineX-beamAt(shownT)*W), dy=topU*s-(S-1)*(cw*9/16)/2;
+      story.style.transform='translate3d('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px,0) scale('+S.toFixed(4)+')';
+      bLine.style.left=(lineX-0.5).toFixed(1)+'px'; bLine.style.opacity=al.toFixed(3);
       // Shift text: scrolls in with the page, then holds where it sits in the 1st Shift block; the stage releases it at the Platform section
       // Shift text: already sitting in its final spot; it fades and rises in, piece by piece, as the podium settles in the middle
       var Ypin=2006-vhU/2; pinSvg.style.transform='translate3d(0,'+(-Ypin*s).toFixed(1)+'px,0)';
@@ -4362,7 +4379,7 @@ html,body{margin:0;background:#0f0f0f}
       // rotating loop at the top, handing over to the story as soon as you scroll
       ySm+=(y-ySm)*0.12; if(Math.abs(y-ySm)<0.5)ySm=y; var fade=Math.min(1,Math.max(0,(ySm-10)/(HAND-10))); fade=fade*fade*(3-2*fade); loopV.style.opacity=1-fade;
       heroFades.forEach(function(e){e.style.opacity=1-fade});
-      var vt=Math.min(shownT,(story.duration||10.8)-0.04);
+      var vt=Math.min(shownT,(story.duration||12.2)-0.04);
       if(story.readyState>=1&&!story.seeking&&Math.abs(story.currentTime-vt)>0.02)story.currentTime=vt;
       requestAnimationFrame(frame);
     }
