@@ -33,6 +33,8 @@ html,body{margin:0;background:#0f0f0f}
 #tagStack .lab{font-family:Nohemi,'Funnel Display',sans-serif;font-size:calc(15.4*var(--u));letter-spacing:calc(2.1*var(--u));color:#dcdcdc;white-space:nowrap;line-height:1;padding-top:calc(1*var(--u))}
 .glass-pane{display:none!important}
 .glass-pane-old{position:absolute;pointer-events:none;-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);background:linear-gradient(90deg,rgba(25,25,25,.45),rgba(38,46,43,.18));box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+#storyVid{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 84%,transparent 100%),linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)!important;-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 84%,transparent 100%),linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)!important;mask-composite:intersect}
+#podiumVid{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(90deg,#000 0,#000 93%,transparent 100%)!important;-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(90deg,#000 0,#000 93%,transparent 100%)!important;mask-composite:intersect}
 .stage video{position:absolute;left:0;top:0;width:100%;height:auto;display:block;will-change:transform,opacity;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
 </style></head><body>
 <div id="wrap">
@@ -7208,9 +7210,8 @@ html,body{margin:0;background:#0f0f0f}
       var mm=Math.max(0,Math.min(1,(shownT-6.5)/1.0)); mm=mm*mm*(3-2*mm); var aimX=lineX*(1-mm)+cw*0.62*mm, L=aimX/cw;
       var al=Math.max(0,Math.min(1,(shownT-1.6)/1.2)); al=al*al*(3-2*al);
       // the story fills the whole window once the Shift section starts (no visible video edges on any screen shape), plus a light zoom for sliding
-      var H0=cw*9/16, vh0=window.innerHeight, Scov=Math.max(1,vh0/H0)*t+1*(1-t);
-      var Sneed=Scov*1.12;
-      var Stgt=1+(Sneed-1)*Math.max(al,t), Wt=cw*Stgt;
+      var H0=cw*9/16, vh0=window.innerHeight;
+      var Stgt=1+0.07*al, Wt=cw*Stgt;   // just a light zoom for the slide (no blow-up); the soft edges hide the borders
       vS+=(Stgt-vS)*0.08;
       var Wn=cw*vS, dxt=Math.max(cw-Wt,Math.min(0,aimX-bx*Wt))*al;
       vX+=(dxt-vX)*0.08; vX=Math.max(cw-Wn,Math.min(0,vX));   // clamp to the size actually on screen, so an edge never peeks in
@@ -7228,9 +7229,9 @@ html,body{margin:0;background:#0f0f0f}
       var r0=Ypin*0.42, rLen=Ypin*0.34;
       inG.forEach(function(p){var q=Math.max(0,Math.min(1,(y-r0-p[1]*rLen*0.12)/(rLen*0.6)));q=1-Math.pow(1-q,3);
         p[0].style.opacity=q.toFixed(3);p[0].style.transform='translate(0px,'+((1-q)*36).toFixed(2)+'px)';p[0].style.filter=q<1?'blur('+((1-q)*6).toFixed(2)+'px)':''});
-      var gq=Math.max(0,Math.min(1,(y-(Ypin-vhU*0.12))/(vhU*0.6))); gq=1-Math.pow(1-gq,2);
+      var gq=Math.max(0,Math.min(1,(y-(r0+rLen*0.2))/(rLen*0.8))); gq=gq<.5?4*gq*gq*gq:1-Math.pow(-2*gq+2,3)/2;   // lines draw out while the text comes in
       // the two little squares fade and ease up from small first, then the lines draw out of them
-      var sq=Math.max(0,Math.min(1,(y-(Ypin-vhU*0.32))/(vhU*0.2))); var sqe=1-Math.pow(1-sq,3);
+      var sq=Math.max(0,Math.min(1,(y-r0)/(rLen*0.3))); var sqe=1-Math.pow(1-sq,3);
       sqs.forEach(function(q){q.style.opacity=sqe.toFixed(3);q.style.transform='scale('+(0.3+0.7*sqe).toFixed(3)+')'});
       grow.forEach(function(g){g[0].style.strokeDashoffset=(g[1]*(1-gq)).toFixed(1)});
       pinY=y; pinStart=Ypin; pinEnd=(END-vhU)-60;
