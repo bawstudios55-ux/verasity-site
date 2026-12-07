@@ -1,0 +1,123 @@
+/* Customer carousel (Carousel.tsx). Positions in design units (--u) from the section top. */
+.cust-carousel {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* the side cards fade into the page, as in the design */
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0, rgba(0, 0, 0, 0.85) calc(220 * var(--u)), #000 calc(480 * var(--u)), #000 calc(1440 * var(--u)), rgba(0, 0, 0, 0.85) calc(1700 * var(--u)), rgba(0, 0, 0, 0.55) 100%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0, rgba(0, 0, 0, 0.85) calc(220 * var(--u)), #000 calc(480 * var(--u)), #000 calc(1440 * var(--u)), rgba(0, 0, 0, 0.85) calc(1700 * var(--u)), rgba(0, 0, 0, 0.55) 100%);
+}
+/* the row of cards: the design's card row, moved up and scaled so the section fits one window */
+.cust-row {
+  position: absolute;
+  inset: 0;
+  transform-origin: calc(960 * var(--u)) calc(540 * var(--u));
+  transform: translateY(calc((var(--row-top) - 540) * var(--u))) scale(var(--row-scale));
+  touch-action: pan-y;
+}
+.cust-card {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--dx) * var(--u)));
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.25, 1);
+  will-change: transform;
+}
+/* cards out of focus: solid, but dimmed (an overlay in the art) with their copy faded */
+.cust-dim {
+  opacity: 0.4;
+  transition: opacity 0.9s ease;
+  pointer-events: none;
+}
+.cust-card.is-on .cust-dim {
+  opacity: 0;
+}
+.cust-card:not(.is-on) .lt {
+  opacity: 0.3 !important;
+}
+.cust-art {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  pointer-events: auto;
+  cursor: grab;
+  user-select: none;
+}
+.cust-card:not(.is-on) .cust-art {
+  cursor: pointer;
+}
+.cust-row:active .cust-art {
+  cursor: grabbing;
+}
+.cust-art image {
+  pointer-events: none;
+}
+/* copy fades in a touch after its card arrives */
+.cust-card .lt {
+  transition: opacity 0.5s ease 0.25s;
+}
+.cust-card:not(.is-on) .lt {
+  transition-delay: 0s;
+}
+
+/* dots: neumorphic squares; the current one fills lime while it waits to move on */
+.cust-dots {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  pointer-events: auto;
+}
+.cust-dot {
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: calc(3 * var(--u));
+  background: linear-gradient(145deg, #262626, #1a1a1a);
+  box-shadow:
+    calc(-1.5 * var(--u)) calc(-1.5 * var(--u)) calc(4 * var(--u)) rgba(255, 255, 255, 0.05),
+    calc(2.5 * var(--u)) calc(2.5 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.8),
+    inset 0 0 0 1px #353535;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.cust-dot:hover {
+  transform: translateY(calc(-1 * var(--u)));
+}
+.cust-dot:active {
+  transform: scale(0.9);
+  box-shadow: inset calc(2 * var(--u)) calc(2 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, 0.8);
+}
+.cust-dot:focus-visible {
+  outline: 2px solid rgba(198, 255, 1, 0.85);
+  outline-offset: 3px;
+}
+.cust-dot.is-on {
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(198, 255, 1, 0.8),
+    calc(2.5 * var(--u)) calc(2.5 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.8);
+}
+.cust-dot-fill {
+  position: absolute;
+  inset: 0;
+  background: #c6ff01;
+  transform-origin: left;
+  animation: cust-fill var(--hold) linear forwards;
+}
+.cust-carousel.is-paused .cust-dot-fill {
+  animation-play-state: paused;
+}
+@keyframes cust-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cust-card {
+    transition-duration: 0.01s;
+  }
+}

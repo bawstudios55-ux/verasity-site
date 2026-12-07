@@ -1,0 +1,3 @@
+/* brand gradient text: the "personal" tag and [[one]] in the buttons */
+.solutions-gradient,.grad-em em{background:linear-gradient(115deg,#407BFF 3%,#873DFF 45%,#FF5A1F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad-em em{background-image:linear-gradient(100deg,#407BFF,#873DFF 62%,#FF5A1F)}

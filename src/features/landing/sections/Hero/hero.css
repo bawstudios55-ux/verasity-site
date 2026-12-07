@@ -1,0 +1,38 @@
+/* Hero copy. Sizes and positions are in design units (--u); the page is 1920 units wide. */
+.hero-text{position:absolute;inset:0;z-index:2;pointer-events:none;font-family:'Funnel Display',sans-serif;color:#fff;line-height:1}
+.hero-text p,.hero-text h1{margin:0;font-weight:400}
+.hero-text strong{font-weight:700}
+.hero-text em{font-style:normal;color:#C7FF00}
+.hero-text .w{white-space:nowrap}
+.hero-text .ch{display:inline-block}
+
+/* "ve - one [ Connected Cyber Risk Platform ]", centred */
+.hero-row{position:absolute;left:calc(957.9*var(--u));top:calc(193.4*var(--u));transform:translateX(-50%);display:flex;align-items:baseline;gap:calc(16*var(--u));white-space:nowrap}
+.hero-product{font-size:calc(30.19*var(--u))}
+.hero-label{position:relative;font-size:calc(26*var(--u));opacity:.5}
+
+/* the two-line headline, each line centred */
+.hero-title{position:absolute;inset:0}
+.hero-headline,.hero-subheadline{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.hero-headline{left:calc(957.2*var(--u));top:calc(254.2*var(--u));font-size:calc(114.89*var(--u));letter-spacing:calc(-1.18*var(--u));font-weight:700}
+.hero-subheadline{left:calc(955.5*var(--u));top:calc(362*var(--u));font-size:calc(120*var(--u));letter-spacing:-.041em}
+
+.hero-intro{position:absolute;left:calc(957.6*var(--u));top:calc(535.3*var(--u));transform:translateX(-50%);font-size:calc(25*var(--u));letter-spacing:.03em;line-height:calc(31.8*var(--u));text-align:center;white-space:nowrap}
+.hero-intro em{font-weight:700}
+
+/* the notes either side of the cube line: they wrap to two lines inside 180 units */
+.hero-note{position:absolute;top:calc(638.3*var(--u));width:calc(180*var(--u));font-size:calc(22.75*var(--u));line-height:calc(26*var(--u));text-transform:uppercase;opacity:.5}
+.hero-note-left{left:calc(632.8*var(--u))}
+.hero-note-right{left:calc(1101.3*var(--u));text-align:right}
+
+/* button labels, inside boxes that match the button artwork (so they open together) */
+.hero-btn{position:absolute}
+.hero-btn-primary{left:calc(521.539*var(--u));top:calc(711.944*var(--u));width:calc(479.348*var(--u));height:calc(202.928*var(--u))}
+.hero-btn-secondary{left:calc(885.489*var(--u));top:calc(701.1*var(--u));width:calc(510.579*var(--u));height:calc(222.838*var(--u))}
+.hero-btn-label{position:absolute;white-space:nowrap;color:inherit;text-decoration:none;pointer-events:auto}
+.hero-btn-primary .hero-btn-label{left:calc(100.96*var(--u));top:calc(88.76*var(--u));font-size:calc(24.32*var(--u));color:#000}
+.hero-btn-primary strong{letter-spacing:-.05em}
+.hero-btn-secondary .hero-btn-label{left:calc(108.51*var(--u));top:calc(97*var(--u));font-size:calc(23.38*var(--u))}
+
+/* typewriter caret */
+.hero-caret{position:absolute;top:0;width:calc(2*var(--u));height:100%;background:#C6FF01;opacity:0}

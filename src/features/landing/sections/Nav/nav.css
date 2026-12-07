@@ -1,0 +1,10 @@
+/* Sizes are design units (--u = 1/1920 of the page width), measured from the original artwork. */
+.nav-text{position:absolute;inset:0;z-index:2;font-family:"Funnel Display",sans-serif;color:#fff;line-height:1;text-transform:uppercase;pointer-events:none}
+.nav-text a,.nav-text span,.nav-chevron{pointer-events:auto}
+.nav-text a{color:inherit;text-decoration:none}
+.nav-menu{position:absolute;left:calc(702.1*var(--u));top:calc(61.4*var(--u));display:flex;gap:calc(40.2*var(--u));margin:0;padding:0;list-style:none;font-size:calc(12.71*var(--u));letter-spacing:.12em;white-space:nowrap}
+.nav-item{display:flex;align-items:center}
+/* letter-spacing also trails the last letter, so take it back off the chevron gap */
+.nav-chevron{width:calc(9*var(--u));height:calc(5*var(--u));margin-left:calc(12*var(--u) - .12em);position:relative;top:calc(1.7*var(--u));overflow:visible}
+/* sits on the gradient pill (artwork), centred */
+.nav-badge{position:absolute;left:calc(717*var(--u));width:calc(53*var(--u));top:calc(27.6*var(--u));text-align:center;font-size:calc(11.91*var(--u));letter-spacing:-.02em;text-shadow:0 calc(1*var(--u)) calc(1*var(--u)) rgba(0,0,0,.25)}

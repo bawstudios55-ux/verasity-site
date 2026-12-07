@@ -1,0 +1,220 @@
+/* instinct module list (ModuleList.tsx). Sizes in design units (--u), measured from the design. */
+.hrm-list {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  --ease: cubic-bezier(0.22, 0.8, 0.22, 1);
+}
+
+.hrm-row {
+  position: relative;
+  height: var(--row-h);
+  border-radius: calc(15.5 * var(--u));
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+  /* neumorphic: lit top-left edge, shadow bottom-right */
+  box-shadow:
+    inset calc(1 * var(--u)) calc(1 * var(--u)) 0 rgba(255, 255, 255, 0.04),
+    calc(-3 * var(--u)) calc(-3 * var(--u)) calc(8 * var(--u)) rgba(255, 255, 255, 0.015),
+    calc(5 * var(--u)) calc(5 * var(--u)) calc(12 * var(--u)) rgba(0, 0, 0, 0.55);
+  transition:
+    height 0.3s var(--ease),
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+  overflow: hidden;
+}
+/* the open row's thin light edge (brighter top-left and bottom-right, like the design) */
+.hrm-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.08) 45%, rgba(255, 255, 255, 0.05) 80%, rgba(255, 255, 255, 0.35));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+.hrm-row.is-open {
+  height: var(--open-h);
+  background: linear-gradient(160deg, rgba(10, 10, 10, 0.85), rgba(16, 16, 16, 0.7));
+  box-shadow:
+    inset calc(4 * var(--u)) calc(4 * var(--u)) calc(14 * var(--u)) rgba(0, 0, 0, 0.55),
+    inset calc(-2 * var(--u)) calc(-2 * var(--u)) calc(8 * var(--u)) rgba(255, 255, 255, 0.03);
+}
+.hrm-row.is-open::before {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .hrm-row:not(.is-open):hover {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
+    box-shadow:
+      inset calc(1 * var(--u)) calc(1 * var(--u)) 0 rgba(255, 255, 255, 0.06),
+      calc(-4 * var(--u)) calc(-4 * var(--u)) calc(10 * var(--u)) rgba(255, 255, 255, 0.025),
+      calc(7 * var(--u)) calc(7 * var(--u)) calc(16 * var(--u)) rgba(0, 0, 0, 0.65);
+  }
+}
+
+/* the whole row header is the click target */
+.hrm-head {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--row-h);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.hrm-row.is-open .hrm-head {
+  cursor: default;
+}
+.hrm-head:focus-visible {
+  outline: 2px solid rgba(198, 255, 1, 0.8);
+  outline-offset: -3px;
+  border-radius: calc(15.5 * var(--u));
+}
+
+.hrm-num,
+.hrm-title {
+  position: absolute;
+  top: calc(34 * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+  font-family: Nohemi, "Funnel Display", sans-serif;
+  transition:
+    font-size 0.26s var(--ease),
+    left 0.26s var(--ease),
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+.hrm-num {
+  left: calc(33 * var(--u));
+  font-size: calc(23.84 * var(--u));
+  letter-spacing: -0.06em;
+  color: #fff;
+  opacity: 0.3;
+}
+.hrm-title {
+  left: calc(88 * var(--u));
+  font-size: calc(23.7 * var(--u));
+  letter-spacing: 0.016em;
+}
+.hrm-row.is-open .hrm-num {
+  font-size: calc(30.18 * var(--u));
+  letter-spacing: 0.004em;
+  color: #c6ff01;
+  opacity: 1;
+}
+.hrm-row.is-open .hrm-title {
+  left: calc(103 * var(--u));
+  font-size: calc(30.76 * var(--u));
+  letter-spacing: 0.03em;
+}
+
+/* plus / minus */
+.hrm-icon {
+  position: absolute;
+  right: calc(33 * var(--u));
+  top: calc(29 * var(--u));
+  width: calc(23 * var(--u));
+  height: calc(23 * var(--u));
+}
+.hrm-icon i {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: max(1px, calc(1.5 * var(--u)));
+  margin-top: calc(-0.75 * var(--u));
+  background: #fff;
+  transition:
+    transform 0.26s var(--ease),
+    background 0.2s ease;
+}
+.hrm-icon i + i {
+  transform: rotate(90deg);
+}
+.hrm-row.is-open .hrm-icon i {
+  background: #c6ff01;
+}
+.hrm-row.is-open .hrm-icon i + i {
+  transform: rotate(0deg);
+}
+
+/* description: shows as the row opens */
+.hrm-body {
+  position: absolute;
+  left: calc(102 * var(--u));
+  top: calc(79 * var(--u));
+  width: calc(470 * var(--u));
+  margin: 0;
+  font-family: Nohemi, "Funnel Display", sans-serif;
+  font-size: calc(17.76 * var(--u));
+  letter-spacing: 0.056em;
+  line-height: calc(25 * var(--u));
+  color: rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  transform: translateY(calc(10 * var(--u)));
+  transition:
+    opacity 0.12s ease,
+    transform 0.12s ease;
+  -webkit-mask-image: linear-gradient(180deg, #000 45%, rgba(0, 0, 0, 0.3));
+  mask-image: linear-gradient(180deg, #000 45%, rgba(0, 0, 0, 0.3));
+  pointer-events: none;
+}
+.hrm-row.is-open .hrm-body {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.22s ease 0.08s,
+    transform 0.28s var(--ease) 0.08s;
+}
+
+/* tags: centred in a closed row, drop to the bottom right when open */
+.hrm-tags {
+  position: absolute;
+  right: calc(89 * var(--u));
+  top: calc(17 * var(--u));
+  display: flex;
+  gap: calc(13 * var(--u));
+  transition:
+    top 0.3s var(--ease),
+    right 0.3s var(--ease);
+  pointer-events: none;
+}
+.hrm-row.is-open .hrm-tags {
+  top: calc(115 * var(--u));
+  right: calc(34 * var(--u));
+}
+.hrm-tag {
+  display: inline-flex;
+  align-items: center;
+  height: calc(47 * var(--u));
+  padding: 0 calc(18 * var(--u));
+  border-radius: 999px;
+  font-family: Nohemi, "Funnel Display", sans-serif;
+  font-size: calc(11.92 * var(--u));
+  letter-spacing: 0.17em;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.8);
+  background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+  box-shadow:
+    calc(-2 * var(--u)) calc(-2 * var(--u)) calc(5 * var(--u)) rgba(255, 255, 255, 0.04),
+    calc(3 * var(--u)) calc(3 * var(--u)) calc(7 * var(--u)) rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hrm-row,
+  .hrm-row *,
+  .hrm-row::before {
+    transition: none !important;
+  }
+}

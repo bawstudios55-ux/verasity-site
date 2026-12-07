@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="art" data-section="nav" viewBox="0 0 1920 133" preserveAspectRatio="xMidYMin meet" fill="none" overflow="visible">
+<defs>
+<filter id="filter7_d_2_167" x="-142" y="-145" width="2200" height="431" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="87"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2_167"/>
+<feBlend mode="normal" in="BackgroundImageFix" in2="effect1_dropShadow_2_167" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+</filter>
+
+<linearGradient id="paint13_linear_2_167" x1="700.5" y1="12.1471" x2="762.333" y2="58.9945" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C7FF00"/>
+<stop offset="0.118569" stop-color="#635CFF"/>
+<stop offset="0.237137" stop-color="#407BFF"/>
+<stop offset="0.563711" stop-color="#873DFF"/>
+<stop offset="1" stop-color="#FF5A1F"/>
+</linearGradient>
+<linearGradient id="paint14_linear_2_167" x1="743.5" y1="25" x2="743.5" y2="44" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1A1819"/>
+<stop offset="1" stop-color="#F1CEC5" stop-opacity="0.2"/>
+</linearGradient>
+<clipPath id="clip4_2_167">
+<rect width="21" height="21" fill="white" transform="translate(1786 58.5117)"/>
+</clipPath>
+<clipPath id="clip5_2_167">
+<rect width="22" height="22" fill="white" transform="translate(1839 58.5117)"/>
+</clipPath>
+</defs>
+<g id="Frame 1000003625">
+<g id="Group 1000003485" filter="url(#filter7_d_2_167)">
+<g id="Frame 1000003601">
+<rect x="32" y="25" width="1852" height="83" rx="16" fill="#202020" fill-opacity="0.2"/>
+<g id="Frame 1000003576">
+<g id="Group 1000004164">
+<path id="â„¢" d="M118.7 48.8V53.3H117.8V49.7L116.8 53.3H115.7L114.6 49.7V53.3H113.8V48.8H115.2L116.2 52.3L117.3 48.8H118.7ZM113.2 49.7H111.8V53.3H110.9V49.7H109.5V48.8H113.2L113.2 49.7Z" fill="white"/>
+<path id="Vector_13" d="M77.4 68.6C84.9 60.7 87.9 56.6 94 49.2C94.1 49.1 94.3 49 94.5 49H105.9C106.1 49 106.2 49.1 106.2 49.3V51.2C106.2 51.4 106.1 51.6 105.9 51.6C104.7 51.6 103.6 51.8 101.8 52.3C94.8 54.3 90.1 61.2 86.5 67.1C82.6 73.6 79.7 80.6 77 87.6C76.7 88.6 76.4 89.6 76 90.5C75.9 90.8 75.7 91 75.3 91H64.8C64.4 91 64.1 90.7 64.1 90.3V84.3C64.1 84 64.2 82.5 63 81.4C62.3 80.7 61.5 80.5 61.1 80.4H52.7C52.3 80.4 52 80.1 52 79.7V69.1C52 68.7 52.3 68.3 52.7 68.3H63.3C63.7 68.3 64.1 68.7 64.1 69.1C64.1 70.7 64.1 72.6 64.1 74.7C64.1 74.9 64.1 75.3 64.4 75.8C64.6 76.3 64.9 76.6 65 76.6C66.7 78.1 68.6 76.5 69.9 75.4C72 73.8 73.9 72.1 75.8 70.2C76.3 69.7 76.9 69.2 77.4 68.6L77.4 68.6Z" fill="white"/>
+</g>
+<g id="Frame 1000003598">
+<g id="Frame 1000003595">
+
+
+</g>
+<g id="Frame 1000003596">
+
+
+</g>
+<g id="Frame 1000003598_2">
+
+
+</g>
+<g id="Frame 1000003597">
+
+
+</g>
+</g>
+<g id="Frame 1000003484">
+<g id="MagnifyingGlass" clip-path="url(#clip4_2_167)">
+<path id="Vector_18" d="M1801.8 67.7C1801.8 71.3 1798.8 74.3 1795.2 74.3C1791.6 74.3 1788.6 71.3 1788.6 67.7C1788.6 64.1 1791.6 61.1 1795.2 61.1C1798.8 61.1 1801.8 64.1 1801.8 67.7Z" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_19" d="M1799.8 72.3L1804.4 76.9" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+<g id="Bag" clip-path="url(#clip5_2_167)">
+<path id="Vector_20" d="M1841.7 63.5H1856.3C1856.7 63.5 1857 63.9 1857 64.4V77.6C1857 78.1 1856.7 78.5 1856.3 78.5H1841.7C1841.3 78.5 1841 78.1 1841 77.6V64.4C1841 63.9 1841.3 63.5 1841.7 63.5Z" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector 16" d="M1849 68.5V60.5" stroke-linecap="round" stroke="white"/>
+<circle id="Ellipse 17905" cx="1857" cy="63.5117" r="4" fill="#C7FF00"/>
+</g>
+</g>
+</g>
+<g id="Rectangle 34624265">
+<path d="M717 25H770V36C770 40.4 766.4 44 762 44H725C720.6 44 717 40.4 717 36V25Z" fill="url(#paint13_linear_2_167)"/>
+<mask id="stroke12_2_167" fill="white">
+<path d="M717 25H770V36C770 40.4 766.4 44 762 44H725C720.6 44 717 40.4 717 36V25Z"/>
+</mask>
+<path d="M717 25H770V36C770 40.4 766.4 44 762 44H725C720.6 44 717 40.4 717 36V25Z" stroke-width="2" stroke="url(#paint14_linear_2_167)" mask="url(#stroke12_2_167)"/>
+</g>
+
+</g>
+</g>
+</g>
+</svg>

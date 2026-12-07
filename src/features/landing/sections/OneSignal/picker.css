@@ -1,0 +1,129 @@
+/* One Signal picker (Picker.tsx): neumorphic tabs and chips. Sizes in design units (--u). */
+.os-picker {
+  position: absolute;
+  pointer-events: auto;
+}
+.os-tabs {
+  display: flex;
+  gap: calc(16 * var(--u));
+}
+.os-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(14 * var(--u)) calc(8 * var(--u));
+  margin-top: calc(24.5 * var(--u));
+  max-width: calc(640 * var(--u));
+}
+
+.os-tab,
+.os-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  margin: 0;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(145deg, #222, #141414);
+  box-shadow:
+    calc(-2 * var(--u)) calc(-2 * var(--u)) calc(6 * var(--u)) rgba(255, 255, 255, 0.045),
+    calc(4 * var(--u)) calc(4 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.22s ease,
+    color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.os-tab {
+  height: calc(45 * var(--u));
+  padding: 0 calc(24 * var(--u));
+  border-radius: calc(6 * var(--u));
+  font-family: "Funnel Display", sans-serif;
+  font-size: calc(18 * var(--u));
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+.os-chip {
+  height: calc(49 * var(--u));
+  padding: 0 calc(22 * var(--u));
+  border-radius: 999px;
+  font-family: Nohemi, "Funnel Display", sans-serif;
+  font-size: calc(15.9 * var(--u));
+  letter-spacing: 0.045em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+@media (hover: hover) {
+  .os-tab:not(.is-on):hover,
+  .os-chip:not(.is-on):hover {
+    color: #fff;
+    transform: translateY(calc(-1 * var(--u)));
+    box-shadow:
+      calc(-3 * var(--u)) calc(-3 * var(--u)) calc(8 * var(--u)) rgba(255, 255, 255, 0.06),
+      calc(6 * var(--u)) calc(6 * var(--u)) calc(14 * var(--u)) rgba(0, 0, 0, 0.8),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+}
+.os-tab:active,
+.os-chip:active {
+  transform: scale(0.97);
+  box-shadow:
+    inset calc(3 * var(--u)) calc(3 * var(--u)) calc(7 * var(--u)) rgba(0, 0, 0, 0.8),
+    inset calc(-2 * var(--u)) calc(-2 * var(--u)) calc(6 * var(--u)) rgba(255, 255, 255, 0.05);
+  transition-duration: 0.08s;
+}
+.os-tab:focus-visible,
+.os-chip:focus-visible {
+  outline: 2px solid rgba(198, 255, 1, 0.85);
+  outline-offset: 3px;
+}
+
+/* selected tab: white key with a lime rim */
+.os-tab.is-on {
+  color: #191919;
+  background: linear-gradient(145deg, #fff, #e9e9e9);
+  box-shadow:
+    0 0 0 1px #c6ff01,
+    calc(4 * var(--u)) calc(4 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, 0.7);
+  cursor: default;
+}
+/* selected chip: pressed in, lime rim and dot */
+.os-chip.is-on {
+  color: #fff;
+  background: linear-gradient(145deg, #121212, #1c1c1c);
+  box-shadow:
+    inset 0 0 0 1px rgba(198, 255, 1, 0.75),
+    inset calc(3 * var(--u)) calc(3 * var(--u)) calc(8 * var(--u)) rgba(0, 0, 0, 0.7),
+    inset calc(-2 * var(--u)) calc(-2 * var(--u)) calc(6 * var(--u)) rgba(255, 255, 255, 0.04);
+  cursor: default;
+}
+.os-dot {
+  width: calc(9 * var(--u));
+  height: calc(9 * var(--u));
+  margin-right: calc(9 * var(--u));
+  border-radius: calc(1.5 * var(--u));
+  background: #c6ff01;
+}
+
+/* typed story */
+.os-typed {
+  pointer-events: none;
+}
+.os-rest {
+  visibility: hidden;
+}
+.os-caret {
+  display: inline-block;
+  width: max(1px, calc(2 * var(--u)));
+  height: 1em;
+  margin: 0 calc(1 * var(--u)) -0.12em;
+  background: #c6ff01;
+  animation: os-blink 0.9s steps(1) infinite;
+}
+@keyframes os-blink {
+  50% {
+    opacity: 0;
+  }
+}

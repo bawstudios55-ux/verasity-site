@@ -1,0 +1,318 @@
+/*
+ * CtaButton: dark neumorphic pill. All sizes are in em, so set font-size to scale it.
+ * No glow: depth comes only from light (top-left) and shadow (bottom-right).
+ *   rest  -> raised a little
+ *   hover -> raised higher (longer shadows, more convex face)
+ *   press -> pushed into the surface (inner shadows, concave face)
+ * Tones set --cta-accent (rim, end cubes, **bold** words).
+ */
+.cta {
+  --cta-accent: #c6ff01;
+  --cta-accent-rgb: 198, 255, 1;
+  /* the surface it sits on (the page) and the light/shadow it casts */
+  --cta-face-hi: #1b1b1b;
+  --cta-face-lo: #0c0c0c;
+  --cta-light: rgba(255, 255, 255, 0.07);
+  --cta-light-soft: rgba(255, 255, 255, 0.035);
+  --cta-dark: rgba(0, 0, 0, 0.85);
+  --cta-dark-soft: rgba(0, 0, 0, 0.55);
+  --cta-rim: 0.85;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  box-sizing: border-box;
+  padding: 0 1.6em;
+  height: 3em;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-family: "Nohemi", sans-serif;
+  font-size: 1em;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: #ececec;
+  text-decoration: none;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+  /* convex face: lit top-left, falling into shade bottom-right */
+  background: linear-gradient(145deg, var(--cta-face-hi), var(--cta-face-lo));
+  box-shadow:
+    -0.28em -0.28em 0.6em var(--cta-light),
+    0.36em 0.36em 0.8em var(--cta-dark),
+    inset 0.06em 0.06em 0.08em rgba(255, 255, 255, 0.06),
+    inset -0.06em -0.06em 0.1em rgba(0, 0, 0, 0.5);
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.28s ease,
+    color 0.2s ease;
+}
+
+/* the thin rim, drawn with a mask so it never hides the face shading */
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: rgba(var(--cta-accent-rgb), var(--cta-rim));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+
+/* a soft sheen on the upper half: sells the curved, raised surface */
+.cta::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0) 55%);
+  opacity: 1;
+  transition: opacity 0.28s ease;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.cta-label {
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cta-label strong {
+  font-weight: 700;
+  color: var(--cta-accent);
+}
+.cta-label em {
+  font-style: normal;
+  color: var(--cta-accent);
+}
+.cta-icon {
+  display: inline-flex;
+  width: 1.1em;
+  height: 1.1em;
+  color: var(--cta-accent);
+}
+.cta-icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* hover: lifts further off the surface */
+@media (hover: hover) {
+  .cta:hover {
+    color: #fff;
+    transform: translateY(-0.06em);
+    background: linear-gradient(145deg, #202020, #0b0b0b);
+    box-shadow:
+      -0.45em -0.45em 0.95em var(--cta-light),
+      0.6em 0.6em 1.3em var(--cta-dark),
+      inset 0.07em 0.07em 0.1em rgba(255, 255, 255, 0.08),
+      inset -0.07em -0.07em 0.12em rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* press: sinks into the surface, face turns concave */
+.cta:active {
+  transform: translateY(0.03em) scale(0.985);
+  background: linear-gradient(145deg, #0a0a0a, #171717);
+  box-shadow:
+    -0.06em -0.06em 0.2em var(--cta-light-soft),
+    0.06em 0.06em 0.2em var(--cta-dark-soft),
+    inset 0.3em 0.3em 0.65em var(--cta-dark),
+    inset -0.25em -0.25em 0.55em var(--cta-light);
+  transition-duration: 0.09s;
+}
+.cta:active::after {
+  opacity: 0;
+}
+.cta:active .cta-label {
+  transform: translateY(0.04em) scale(0.985);
+}
+
+.cta:focus-visible {
+  outline: 2px solid rgba(var(--cta-accent-rgb), 0.9);
+  outline-offset: 3px;
+}
+
+.cta:disabled,
+.cta[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.45;
+  transform: none;
+}
+
+/* variants */
+.cta-solid::before {
+  background: linear-gradient(120deg, rgba(var(--cta-accent-rgb), 0.9), rgba(var(--cta-accent-rgb), 0.25) 45%, rgba(255, 255, 255, 0.1) 75%, rgba(var(--cta-accent-rgb), 0.55));
+}
+.cta-outline {
+  --cta-rim: 0.7;
+}
+/* line: dark face with an even, thin rim (the design's CTA pills) */
+.cta-line.cta-neutral {
+  --cta-rim: 0.3;
+}
+
+/* sizes */
+.cta-sm {
+  height: 2.6em;
+  padding: 0 1.3em;
+  font-size: 0.8em;
+}
+.cta-lg {
+  height: 3.1em;
+  padding: 0 2em;
+  font-size: 1.25em;
+}
+.cta-block {
+  display: flex;
+  width: 100%;
+}
+.cta-caps {
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+}
+
+/* tones */
+.cta-lime {
+  --cta-accent: #c6ff01;
+  --cta-accent-rgb: 198, 255, 1;
+}
+.cta-orange {
+  --cta-accent: #ff5a1f;
+  --cta-accent-rgb: 255, 90, 31;
+}
+.cta-lilac {
+  --cta-accent: #b9a6ff;
+  --cta-accent-rgb: 185, 166, 255;
+}
+.cta-neutral {
+  --cta-accent: #ffffff;
+  --cta-accent-rgb: 255, 255, 255;
+}
+
+/* small squares on the rim at both ends */
+.cta-cube {
+  position: absolute;
+  top: 50%;
+  width: 0.3em;
+  height: 0.3em;
+  margin-top: -0.15em;
+  border-radius: 0.05em;
+  background: var(--cta-cube, var(--cta-accent));
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+.cta-cube-start {
+  left: -0.15em;
+}
+.cta-cube-end {
+  right: -0.15em;
+}
+.cta-neutral .cta-cube {
+  --cta-cube: #8c8c8c;
+}
+
+/* round arrow badge at the right end: its own little raised dome */
+.cta-has-arrow {
+  padding-left: 2.6em;
+  padding-right: 2.6em;
+}
+.cta-arrow {
+  position: absolute;
+  right: 0.5em;
+  top: 50%;
+  width: 1.75em;
+  height: 1.75em;
+  margin-top: -0.875em;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--cta-accent);
+  background: linear-gradient(145deg, #222, #0b0b0b);
+  box-shadow:
+    -0.1em -0.1em 0.25em rgba(255, 255, 255, 0.07),
+    0.14em 0.14em 0.3em rgba(0, 0, 0, 0.85),
+    inset 0.04em 0.04em 0.05em rgba(255, 255, 255, 0.08);
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.28s ease;
+}
+.cta-arrow svg {
+  width: 0.62em;
+  height: 0.4em;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (hover: hover) {
+  .cta:hover .cta-arrow {
+    box-shadow:
+      -0.16em -0.16em 0.35em rgba(255, 255, 255, 0.08),
+      0.22em 0.22em 0.45em rgba(0, 0, 0, 0.9),
+      inset 0.04em 0.04em 0.05em rgba(255, 255, 255, 0.1);
+  }
+  .cta:hover .cta-arrow svg {
+    transform: translateX(0.1em);
+  }
+}
+/* when the pill is pressed the badge goes hollow too */
+.cta:active .cta-arrow {
+  background: linear-gradient(145deg, #090909, #1a1a1a);
+  box-shadow:
+    inset 0.12em 0.12em 0.25em rgba(0, 0, 0, 0.9),
+    inset -0.1em -0.1em 0.22em rgba(255, 255, 255, 0.07);
+}
+.cta:active .cta-arrow svg {
+  transform: scale(0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta,
+  .cta::before,
+  .cta::after,
+  .cta-label,
+  .cta-cube,
+  .cta-arrow,
+  .cta-arrow svg {
+    transition: none;
+  }
+}
+
+/* spectrum: the brand gradient rim (lime -> violet -> orange), lime and orange end cubes */
+.cta-spectrum {
+  --cta-accent: #873dff;
+  --cta-accent-rgb: 135, 61, 255;
+}
+.cta-spectrum::before {
+  background: linear-gradient(100deg, #c6ff01 0%, #407bff 30%, #873dff 60%, #ff5a1f 100%);
+  opacity: 0.85;
+}
+.cta-spectrum .cta-cube-start {
+  --cta-cube: #c6ff01;
+}
+.cta-spectrum .cta-cube-end {
+  --cta-cube: #ff5a1f;
+}
+.cta-spectrum .cta-arrow {
+  color: #fff;
+}
+.cta-spectrum .cta-label em,
+.cta-spectrum .cta-label strong {
+  background: linear-gradient(100deg, #407bff, #873dff 62%, #ff5a1f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media (hover: hover) {
+  .cta-spectrum:hover::before {
+    opacity: 1;
+  }
+}

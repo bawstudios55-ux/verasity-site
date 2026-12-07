@@ -1,0 +1,22 @@
+.platform-row{position:absolute;inset:0}
+.platform-steps{list-style:none;padding:0}
+.platform-steps li+li{margin-top:var(--step-gap)}
+/* the open row's description fades out at the bottom, as in the design */
+.platform-row-body{-webkit-mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.3));mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.3))}
+.platform-add strong{color:#FF5A1F}
+
+/* Shift guide line bleeding down from the video and fading out above the eyebrow line (x 98.5) */
+.platform-bleed {
+  position: absolute;
+  left: calc(98 * var(--u));
+  top: calc(var(--from) * var(--u));
+  width: max(1px, calc(1 * var(--u)));
+  height: calc((150 - var(--from)) * var(--u));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0));
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* the funnel font for the Add-to-Stack button label, and its bigger orange word */
+.cta.f-funnel{font-family:'Funnel Display',sans-serif}
+.cta.f-funnel strong{font-size:1.16em;letter-spacing:.021em}
