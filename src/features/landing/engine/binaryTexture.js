@@ -6,11 +6,13 @@
  * GradientASCII background into those hosts.
  */
 const PAGE_H = 11358;
-import { PAGE_END } from '../pageCut';
+import { ONE_SIGNAL_UP, PAGE_END } from '../pageCut';
 
 const EDGE = 155; // soft top/bottom edge, in page units (12% of a design block)
 const LOWER_FROM = 9000;  // bands from here down (Customers, Trust) become one
 const LOWER_EDGE = 360;   // ...with this long a soft edge
+// a very faint white glow behind that band, so its dark digits read a little (0..1 alpha)
+const LOWER_GLOW = 0.035;
 
 /** How strongly the design shows a block: its groups' opacity, softened for soft-light blending. */
 function readStrength(rect, svg) {
@@ -62,7 +64,7 @@ export function initBinaryTexture({ svg }) {
     const lower = bands.splice(joinAt);
     // same look as the band above (Solutions): dark, near-black digits
     const strength = bands[joinAt - 1]?.strength ?? lower[0].strength;
-    bands.push({ y: lower[0].y, bottom: PAGE_END, strength, edge: LOWER_EDGE });
+    bands.push({ y: lower[0].y - ONE_SIGNAL_UP, bottom: PAGE_END, strength, edge: LOWER_EDGE });
   }
 
   const layer = document.createElement('div');
@@ -80,6 +82,18 @@ export function initBinaryTexture({ svg }) {
       maskImage: mask,
       webkitMaskImage: mask,
     });
+    if (edge === LOWER_EDGE) {
+      // soft white light behind the digits: two wide pools that fade out at every edge
+      const glow = document.createElement('div');
+      glow.className = 'binary-glow';
+      const g = (a) => `rgba(255,255,255,${(LOWER_GLOW * a).toFixed(4)})`;
+      Object.assign(glow.style, {
+        position: 'absolute', left: 0, width: '100%', pointerEvents: 'none',
+        top: host.style.top, height: host.style.height, maskImage: mask, webkitMaskImage: mask,
+        background: `radial-gradient(60% 38% at 50% 30%, ${g(1)}, transparent 70%), radial-gradient(55% 40% at 45% 75%, ${g(0.8)}, transparent 70%), linear-gradient(${g(0.35)}, ${g(0.35)})`,
+      });
+      layer.appendChild(glow);
+    }
     layer.appendChild(host);
   });
 

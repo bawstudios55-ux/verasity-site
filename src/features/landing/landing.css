@@ -56,7 +56,8 @@
 #binaryLayer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 #binaryLayer .binary-band{position:absolute;left:0;width:100%}
 .landing-clip{position:relative;width:100%;max-width:2560px;margin:0 auto;overflow:clip;min-height:0}
-.landing-section[data-section="trust"]{margin-top:calc(var(--trust-up)*-1*var(--u))}
+.landing-section[data-section="one-signal"],.landing-section[data-section="customers"]{margin-top:calc(var(--os-up)*-1*var(--u))}
+.landing-section[data-section="trust"]{margin-top:calc((var(--os-up) + var(--trust-up))*-1*var(--u))}
 /* Lenis (engine/smoothScroll.js) */
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}

@@ -12,7 +12,7 @@ import { Shift, ShiftStage } from "./sections/Shift/Shift";
 import { Solutions } from "./sections/Solutions/Solutions";
 import { Trust } from "./sections/Trust/Trust";
 import "./landing.css";
-import { PAGE_END, TRUST_UP } from "./pageCut";
+import { ONE_SIGNAL_UP, PAGE_END, TRUST_UP } from "./pageCut";
 
 /** Fills in any section artwork that is missing (after client-side navigation) or already animated. */
 async function loadArtwork(root: HTMLElement) {
@@ -61,7 +61,7 @@ export function Landing() {
   // Sections are listed in the order the design paints them (later ones draw on top).
   return (
     <>
-      <div className="landing-clip" style={{ "--trust-up": TRUST_UP, aspectRatio: `1920 / ${PAGE_END}` } as CSSProperties}>
+      <div className="landing-clip" style={{ "--os-up": ONE_SIGNAL_UP, "--trust-up": TRUST_UP, aspectRatio: `1920 / ${PAGE_END}` } as CSSProperties}>
       <div id="wrap" ref={ref}>
         <ShiftStage />
         <Hero /> {/* GAP BELOW, BETWEEN NEXT SECTION */}

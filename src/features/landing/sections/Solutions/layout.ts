@@ -15,5 +15,5 @@ export const solutionsLayout = {
     body: text({ font: "nohemi", size: 19.74, ls: 0.048, lh: 26, top: 462.5, align: "right", x: 1768.1, width: 587.4, opacity: 0.5 }),
     button: place({ x: 1498, top: 570, w: 268, h: 70, size: 21.86 }),
   },
-  explore: place({ x: 759, top: 1265.5, w: 397, h: 70, size: 21.97 }),
+  explore: place({ x: 759, top: 1120.5, w: 397, h: 70, size: 21.97 }),
 };

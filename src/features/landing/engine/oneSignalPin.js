@@ -10,9 +10,10 @@
  * How the pin works: the whole page (#wrap) is moved down by exactly the distance scrolled while
  * pinned, so nothing moves on screen; the same distance is added below the page as margin.
  */
+import { ONE_SIGNAL_UP } from '../pageCut';
 import { typewriter } from './typewriter';
 
-const SECTION_TOP = 7599;            // One Signal's top on the page (design units)
+const SECTION_TOP = 7599 - ONE_SIGNAL_UP; // One Signal's top on the page (design units, after the lift)
 const REGION = [177, 1405];          // the part that must fit on screen, from the section top
 const PIN_LENGTH = 1.8;              // scroll distance while pinned, in window heights
 const EASE_ZONE = 0.5;               // zoom-out / zoom-back distance, in window heights
